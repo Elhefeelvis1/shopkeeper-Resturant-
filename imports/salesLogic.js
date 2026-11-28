@@ -68,23 +68,18 @@ async function ensureClientSaleIdColumn(db) {
 }
 
 // Function to record a sale
-export async function saveSale(userId, saleData, dbOrClient, res){
-    const client = dbOrClient.connect ? await dbOrClient.connect() : dbOrClient;
-    const shouldRelease = !!dbOrClient.connect;
-
+export async function saveSale(userId, saleData, client, res){
     const items = saleData?.items;
     const totalDiscountValue = parseFloat(saleData?.totalDiscount) || 0; 
     const clientSaleId = saleData?.clientSaleId || saleData?.client_sale_id || null;
     
     // --- Initial Validation BEFORE acquiring transaction locks ---
     if (!userId || !Array.isArray(items) || items.length === 0) {
-        if (shouldRelease) client.release();
         return res.status(400).json({ message: 'Invalid sale data provided. User ID and items array are required.' });
     }
     
     // Check for valid discount: it must not be negative.
     if (totalDiscountValue < 0) {
-        if (shouldRelease) client.release();
         return res.status(400).json({ message: 'Invalid discount value provided (cannot be negative).' });
     }
 
@@ -274,9 +269,5 @@ export async function saveSale(userId, saleData, dbOrClient, res){
         try { await client.query('ROLLBACK'); } catch (_) {}
         console.error('Error processing sale:', error.message || error);
         throw new Error(`Failed to process sale due to an internal error, error: ${error.message || 'Unknown error'}`);
-    } finally {
-        if (shouldRelease) {
-            client.release();
-        }
     }
 }
