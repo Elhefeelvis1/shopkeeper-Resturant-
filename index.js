@@ -36,7 +36,7 @@ import * as csvImport from './imports/csvImport.js';
 import * as expiryTracking from './imports/expiryTracking.js';
 
 const app = express();
-const port = 3000;
+const port = process.env.SERVER_PORT;
 const HOST = '0.0.0.0'; // Listens on all local network paths
 const saltRounds = 5;
 env.config();
@@ -47,7 +47,7 @@ app.use(express.static("public"));
 
 // Express Session
 app.use(session({
-    secret: process.env.SECRET_SESSION || 'fallback-secret',
+    secret: process.env.SECRET_SESSION,
     resave: false,
     saveUninitialized: true,
     cookie: {
