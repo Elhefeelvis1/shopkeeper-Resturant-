@@ -125,7 +125,7 @@ const DashboardExpenses = () => {
                 value={newDescription}
                 onChange={(e) => setNewDescription(e.target.value)}
                 required
-                placeholder="What was this expense for?"
+                placeholder="What was this expense for? (e.g. ingredients, gas, kitchen supplies)"
                 rows="3"
                 className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all resize-none"
               />

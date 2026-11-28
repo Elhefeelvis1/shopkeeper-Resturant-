@@ -201,7 +201,7 @@ const AddCustomerModal = ({ isOpen, onClose, onSuccess, initialData = null, cust
                 value={formData.customer_notes}
                 onChange={handleChange}
                 className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none resize-none h-24"
-                placeholder="Prescriptions, preferences, etc..."
+                placeholder="Allergies, dietary preferences, favorite order, etc..."
               />
             </div>
           </form>

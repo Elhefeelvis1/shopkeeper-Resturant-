@@ -163,7 +163,7 @@ const InternalUpdatesPage = () => {
               <div className="relative">
                 <input
                   type="text"
-                  placeholder="Search by Item Name, Generic Name or Barcode..."
+                  placeholder="Search by Dish, Ingredient, Item Name or Barcode..."
                   className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-300 outline-none text-sm"
                   value={searchQuery}
                   onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}

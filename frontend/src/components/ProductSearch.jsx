@@ -133,7 +133,7 @@ const ProductSearch = ({
             </div>
             <input
               type="text"
-              placeholder="Search product name, generic name, or scan barcode..."
+              placeholder="Search dish, drink, item name, or scan barcode..."
               className="w-full pl-10 pr-10 h-10 bg-gray-50/50 border border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all placeholder:text-gray-400 text-sm"
               value={searchQuery.itemName}
               onChange={(e) => setSearchQuery(prev => ({ ...prev, itemName: e.target.value }))}

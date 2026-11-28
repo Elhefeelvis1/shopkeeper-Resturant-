@@ -96,7 +96,7 @@ const ProductTrackerPage = () => {
             <form onSubmit={handleSearchItem} className="space-y-4">
               <input
                 type="text"
-                placeholder="Item Name or Barcode..."
+                placeholder="Dish, Ingredient, or Barcode..."
                 className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
                 value={searchQuery.itemName}
                 onChange={(e) => setSearchQuery({ ...searchQuery, itemName: e.target.value })}

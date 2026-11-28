@@ -523,7 +523,7 @@ const ExpiryTrackingPage = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by item name, generic name, barcode, or lot ID..."
+              placeholder="Search by food item, ingredient, barcode, or lot ID..."
               className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
             />
             {search && (

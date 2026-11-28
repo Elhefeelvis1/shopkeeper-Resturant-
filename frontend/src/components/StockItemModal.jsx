@@ -52,7 +52,7 @@ const StockItemModal = ({
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Panadol"
+                  placeholder="e.g. Jollof Rice"
                   className="w-full px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-4 focus:ring-indigo-100 focus:border-indigo-600 outline-none transition-colors duration-200 text-slate-800 placeholder-slate-400 text-sm font-medium"
                   value={formData.name}
                   onChange={e => setFormData({ ...formData, name: e.target.value })}
@@ -67,7 +67,7 @@ const StockItemModal = ({
               <div className="group">
                 <input
                   type="text"
-                  placeholder="e.g. Paracetamol"
+                  placeholder="e.g. Rice Dish"
                   className="w-full px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-4 focus:ring-indigo-100 focus:border-indigo-600 outline-none transition-colors duration-200 text-slate-800 placeholder-slate-400 text-sm font-medium"
                   value={formData.genericName}
                   onChange={e => setFormData({ ...formData, genericName: e.target.value })}
@@ -248,7 +248,7 @@ const StockItemModal = ({
               <div className="relative group">
                 <textarea
                   rows="3"
-                  placeholder="Optional product description..."
+                  placeholder="Optional dish, drink, or ingredient description..."
                   className="w-full px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-4 focus:ring-indigo-100 focus:border-indigo-600 outline-none transition-colors duration-200 text-slate-800 placeholder-slate-400 text-sm font-medium resize-none"
                   value={formData.description}
                   onChange={e => setFormData({ ...formData, description: e.target.value })}

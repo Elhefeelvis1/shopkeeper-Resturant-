@@ -617,7 +617,7 @@ const SalesPage = () => {
               {isNotesEditMode ? (
                 <textarea
                   className="w-full h-48 p-4 bg-gray-50/50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none resize-none transition-all placeholder:text-gray-400"
-                  placeholder="Enter customer notes, prescriptions, preferences, etc..."
+                  placeholder="Enter customer notes, allergies, dietary preferences, etc..."
                   value={customerNotes}
                   onChange={(e) => setCustomerNotes(e.target.value)}
                 />
