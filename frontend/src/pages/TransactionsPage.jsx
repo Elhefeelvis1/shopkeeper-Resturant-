@@ -93,7 +93,7 @@ const TransactionsPage = () => {
         row.quantity_change,
         row.selling_price_per_unit || row.unit_selling_price || 0,
         row.gross_revenue_impact || 0,
-        row.username || 'N/A',
+        row.username || 'Deleted User',
         row.customer_name || 'N/A',
         row.pay_route || 'N/A'
       ]);
@@ -264,9 +264,9 @@ const TransactionsPage = () => {
                   <td className="px-6 py-4 text-right font-medium text-indigo-600">₦{formatMoney(row.gross_revenue_impact)}</td>
                   <td className="px-6 py-4 text-gray-600 flex items-center gap-2">
                     <div className="h-6 w-6 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-[10px]">
-                      {(row.transacted_by || row.username || 'U').substring(0, 2).toUpperCase()}
+                      {(row.transacted_by || row.username || 'Deleted User').substring(0, 2).toUpperCase()}
                     </div>
-                    {row.transacted_by || row.username}
+                    {row.transacted_by || row.username || 'Deleted User'}
                   </td>
                 </tr>
               )) : (

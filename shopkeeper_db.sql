@@ -101,7 +101,7 @@ CREATE TABLE public.all_stocks (
     total_quantity_in_stock integer DEFAULT 0 NOT NULL,
     entry_date timestamp with time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     last_updated_date timestamp with time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    user_id integer NOT NULL,
+    user_id integer,
     unit_id integer NOT NULL,
     category_id integer DEFAULT 0,
     company_id integer DEFAULT 0,
@@ -464,7 +464,7 @@ CREATE TABLE public.sales (
     sale_date timestamp with time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     total_amount numeric(10,2) NOT NULL,
     customer_id integer,
-    user_id integer NOT NULL,
+    user_id integer,
     discount_applied integer,
     pay_route character varying(55) DEFAULT 'Cash'::character varying NOT NULL,
     bank_id integer
@@ -511,7 +511,7 @@ CREATE TABLE public.stock_changes (
     new_quantity integer,
     cost_impact numeric(10,2),
     change_date timestamp with time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    user_id integer NOT NULL,
+    user_id integer,
     sale_id integer,
     purchase_id integer,
     lot_id integer,
@@ -1183,7 +1183,7 @@ ALTER TABLE ONLY public.all_stocks
 --
 
 ALTER TABLE ONLY public.stock_changes
-    ADD CONSTRAINT fk_user_change FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE RESTRICT;
+    ADD CONSTRAINT fk_user_change FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE SET NULL;
 
 
 --
@@ -1192,7 +1192,7 @@ ALTER TABLE ONLY public.stock_changes
 --
 
 ALTER TABLE ONLY public.expenses
-    ADD CONSTRAINT fk_user_id FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE RESTRICT;
+    ADD CONSTRAINT fk_user_id FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE SET NULL;
 
 
 --
@@ -1201,7 +1201,7 @@ ALTER TABLE ONLY public.expenses
 --
 
 ALTER TABLE ONLY public.all_stocks
-    ADD CONSTRAINT fk_user_product_def FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE RESTRICT;
+    ADD CONSTRAINT fk_user_product_def FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE SET NULL;
 
 
 --
@@ -1210,7 +1210,7 @@ ALTER TABLE ONLY public.all_stocks
 --
 
 ALTER TABLE ONLY public.sales
-    ADD CONSTRAINT fk_user_sale FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE RESTRICT;
+    ADD CONSTRAINT fk_user_sale FOREIGN KEY (user_id) REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE SET NULL;
 
 
 --

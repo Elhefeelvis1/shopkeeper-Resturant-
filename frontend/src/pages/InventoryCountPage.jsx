@@ -115,7 +115,7 @@ const InventoryCountPage = () => {
           const values = [
             `"${date}"`,
             `"${row.item_name.replace(/"/g, '""')}"`,
-            `"${row.username}"`,
+            `"${row.username || 'Deleted User'}"`,
             row.old_quantity,
             row.new_quantity,
             `"${variance}"`,
@@ -460,7 +460,7 @@ const InventoryCountPage = () => {
                       <td className={`px-6 py-4 text-right font-medium ${Number(record.cost_impact) > 0 ? 'text-green-600' : 'text-red-600'}`}>
                         {Number(record.cost_impact) > 0 ? '+' : ''}₦{formatMoney(Math.abs(record.cost_impact))}
                       </td>
-                      <td className="px-6 py-4 text-gray-600 capitalize">{record.username}</td>
+                      <td className="px-6 py-4 text-gray-600 capitalize">{record.username || 'Deleted User'}</td>
                     </tr>
                   )) : (
                     <tr>

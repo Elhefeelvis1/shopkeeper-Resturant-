@@ -172,7 +172,7 @@ const PreviousSales = () => {
       totalDiscount: parseFloat(sale.discount_applied),
       amountPaid: parseFloat(sale.total_amount),
       payRoute: sale.pay_route,
-      salesRep: sale.username,
+      salesRep: sale.username || 'Deleted User',
       isReprint: true
     });
 

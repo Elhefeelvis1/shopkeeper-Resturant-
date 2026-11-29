@@ -175,9 +175,9 @@ const UserSettingsPage = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
-                {users.map((u) => (
+                {users.map((u, index) => (
                   <tr key={u.id} className="hover:bg-gray-50/50 transition">
-                    <td className="px-6 py-4 text-gray-500">#{u.id}</td>
+                    <td className="px-6 py-4 text-gray-500">#{index + 1}</td>
                     <td className="px-6 py-4 font-medium text-gray-900">
                       {u.username}
                       {user && u.id === user.id && <span className="ml-2 text-xs bg-indigo-100 text-indigo-700 py-0.5 px-2 rounded-full font-bold">You</span>}

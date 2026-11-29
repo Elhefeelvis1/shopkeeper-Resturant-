@@ -228,7 +228,7 @@ const ProductTrackerPage = () => {
                       <td className="px-6 py-4 text-right font-medium text-gray-800">{row.new_quantity || '-'}</td>
                       <td className="px-6 py-4 text-right text-gray-600">₦{formatMoney(row.cost_impact) || '-'}</td>
                       <td className="px-6 py-4 text-gray-500">{row.lot_id || '-'}</td>
-                      <td className="px-6 py-4 text-gray-600 font-medium">{row.username || 'System'}</td>
+                      <td className="px-6 py-4 text-gray-600 font-medium">{row.username || 'Deleted User'}</td>
                     </tr>
                   )) : (
                     <tr>
